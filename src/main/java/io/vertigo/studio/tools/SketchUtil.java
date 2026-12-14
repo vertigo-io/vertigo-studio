@@ -42,7 +42,7 @@ public final class SketchUtil {
 		//-----
 		//On enléve le prefix et le separateur.
 		//On vérifie aussi que le prefix est OK
-		Assertion.check().isTrue(sketchName.startsWith(prefix), "Le nom de la définition '{0}' ne commence pas par le prefix attendu : '{1}'", sketchName, prefix);
+		Assertion.check().isTrue(sketchName.startsWith(prefix), "Le nom de la définition '{0}' ne commence pas par le préfixe attendu : '{1}'", sketchName, prefix);
 		return sketchName.substring(prefix.length());
 	}
 }

@@ -61,7 +61,7 @@ public enum DtResources implements LocaleMessageKey {
 	 */
 	fldCar$consommation,
 	/**
-	 * Motor type.
+	 * Type de moteur.
 	 */
 	fldCar$mtyCd,
 	/**

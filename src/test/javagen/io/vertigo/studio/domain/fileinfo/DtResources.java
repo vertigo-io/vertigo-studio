@@ -49,7 +49,7 @@ public enum DtResources implements LocaleMessageKey {
 	 */
 	fldVxFileInfo$lastModified,
 	/**
-	 * data.
+	 * Données.
 	 */
 	fldVxFileInfo$fileData,
 }

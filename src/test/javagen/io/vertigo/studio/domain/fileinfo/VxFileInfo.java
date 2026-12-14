@@ -141,17 +141,17 @@ public final class VxFileInfo implements Entity {
 	
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'data'.
+	 * Récupère la valeur de la propriété 'Données'.
 	 * @return DataStream fileData
 	 */
-	@Field(smartType = "STyStream", label = "data")
+	@Field(smartType = "STyStream", label = "Données")
 	public io.vertigo.core.lang.DataStream getFileData() {
 		return fileData;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'data'.
+	 * Définit la valeur de la propriété 'Données'.
 	 * @param fileData DataStream
 	 */
 	public void setFileData(final io.vertigo.core.lang.DataStream fileData) {

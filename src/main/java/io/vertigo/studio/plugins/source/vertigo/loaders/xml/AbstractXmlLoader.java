@@ -208,12 +208,12 @@ public abstract class AbstractXmlLoader implements Loader {
 			throw new IllegalArgumentException("Pour l'association '" + association.getCode() + "' aucune clé primaire sur la définition '" + foreignKeyRaw.getKey() + "'");
 		}
 		if (primaryRawKeys.size() > 1) {
-			throw new IllegalArgumentException("Pour l'association '" + association.getCode() + "' clé multiple non géré sur '" + foreignKeyRaw.getKey() + "'");
+			throw new IllegalArgumentException("Pour l'association '" + association.getCode() + "' clé multiple non gérée sur '" + foreignKeyRaw.getKey() + "'");
 		}
 		if (dtRawA.getKey().equals(dtRawB.getKey()) && association.getCodeName() == null) {
 			throw new IllegalArgumentException("Pour l'association '" + association.getCode() + "' le nom de la clé est obligatoire (AutoJointure) '"
 					+ foreignKeyRaw.getKey()
-					+ "'. Ce nom est déduit du code l'association, le code doit être composé ainsi : {Trigramme Table1}{Trigramme Table2}{Code association}."
+					+ "'. Ce nom est déduit du code de l'association, le code doit être composé ainsi : {Trigramme Table1}{Trigramme Table2}{Code association}."
 					+ " Par exemple : DosUtiEmmeteur, DosUtiDestinataire, DosDosParent, ...");
 		}
 

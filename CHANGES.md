@@ -9,6 +9,8 @@ more to come :)
 
 Running 4.5.1-SNAPSHOT - 2027-XX-XX
 ----------------------
+* [Studio] Fix typos in the messages and in the comments of the generated DAO and DtDefinitions (French accents)
+
 more to come :)
 
 

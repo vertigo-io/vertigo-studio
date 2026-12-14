@@ -65,7 +65,7 @@ public final class MyDtDefinitions implements Iterable<Class<?>> {
 
 		/** 
 		 * Classe associée.
-		 * @return Class d'implémentation de l'objet 
+		 * @return Classe d'implémentation de l'objet 
 		 */
 		public Class<?> getDtClass() {
 			return clazz;
@@ -103,7 +103,7 @@ public final class MyDtDefinitions implements Iterable<Class<?>> {
 		price,
 		/** Propriété 'Consommation'. */
 		consommation,
-		/** Propriété 'Motor type'. */
+		/** Propriété 'Type de moteur'. */
 		mtyCd,
 		/** Propriété 'Famille'. */
 		famId	}
@@ -165,9 +165,9 @@ public final class MyDtDefinitions implements Iterable<Class<?>> {
 	public enum FamilleFields implements DataFieldName<io.vertigo.studio.domain.famille.Famille> {
 		/** Propriété 'identifiant de la famille'. */
 		famId,
-		/** Propriété 'Libelle'. */
+		/** Propriété 'Libellé'. */
 		libelle,
-		/** Propriété 'Libelle'. */
+		/** Propriété 'Libellé'. */
 		description	}
 
 	/**
@@ -216,7 +216,7 @@ public final class MyDtDefinitions implements Iterable<Class<?>> {
 		length,
 		/** Propriété 'Date de dernière modification'. */
 		lastModified,
-		/** Propriété 'data'. */
+		/** Propriété 'Données'. */
 		fileData	}
 
 	/** {@inheritDoc} */

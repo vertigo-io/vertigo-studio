@@ -97,7 +97,7 @@ comment on column CAR.CONSOMMATION is
 'Consommation';
 
 comment on column CAR.MTY_CD is
-'Motor type';
+'Type de moteur';
 
 comment on column CAR.FAM_ID is
 'Famille';
@@ -192,7 +192,7 @@ comment on column FAMILLE.FAM_ID is
 'identifiant de la famille';
 
 comment on column FAMILLE.LIBELLE is
-'Libelle';
+'Libellé';
 
 -- ============================================================
 --   Table : MOTOR_TYPE                                        

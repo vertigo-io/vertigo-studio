@@ -33,11 +33,11 @@ public enum DtResources implements LocaleMessageKey {
 	 */
 	fldFamille$famId,
 	/**
-	 * Libelle.
+	 * Libellé.
 	 */
 	fldFamille$libelle,
 	/**
-	 * Libelle.
+	 * Libellé.
 	 */
 	fldFamille$description,
 }

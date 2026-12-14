@@ -153,7 +153,7 @@ public final class DtSketch extends AbstractSketch {
 	private void doRegisterDtField(final DtSketchField dtField) {
 		Assertion.check()
 				.isNotNull(dtField)
-				.isFalse(mappedFields.containsKey(dtField.getName()), "Field {0} déjà enregistré sur {1}", dtField.getName(), this);
+				.isFalse(mappedFields.containsKey(dtField.getName()), "Champ {0} déjà enregistré sur {1}", dtField.getName(), this);
 		//-----
 		fields.add(dtField);
 		mappedFields.put(dtField.getName(), dtField);
