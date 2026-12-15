@@ -10,6 +10,8 @@ more to come :)
 Running 4.6.0-SNAPSHOT - 2027-XX-XX
 ----------------------
 * [Studio] Fix typos in the messages and in the comments of the generated DAO and DtDefinitions (French accents)
+* Update libs
+  - generated mermaid page : bulma 0.9.1 -> 0.9.4, d3 6.2.0 -> 6.7.0
 
 more to come :)
 
