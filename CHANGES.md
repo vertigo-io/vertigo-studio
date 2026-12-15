@@ -10,7 +10,9 @@ more to come :)
 Running 4.6.0-SNAPSHOT - 2027-XX-XX
 ----------------------
 * [Studio] Fix typos in the messages and in the comments of the generated DAO and DtDefinitions (French accents)
+* [Studio] Generated mermaid page : the diagrams of the packages are drawn again (a package name has dots)
 * Update libs
+  - playwright 1.65.2 (tests)
   - generated mermaid page : bulma 0.9.1 -> 0.9.4, d3 6.2.0 -> 6.7.0
 
 more to come :)

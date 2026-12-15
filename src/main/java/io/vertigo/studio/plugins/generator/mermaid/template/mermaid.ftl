@@ -260,14 +260,14 @@
 		<script>
 			var graphData = {};
 			<#list dtSketchsByFeature.entrySet() as featureEntry>
-			graphData.${featureEntry.getKey()} = `classDiagram
+			graphData['${featureEntry.getKey()}'] = `classDiagram
 					<#list featureEntry.getValue() as dtSketch>
 						<@generateDtSketchClass dtSketch />
 					</#list>
 				`
 			</#list> 
 			<#list dtSketchsByPackage.entrySet() as featureEntry>
-			graphData.${featureEntry.getKey()} = `classDiagram
+			graphData['${featureEntry.getKey()}'] = `classDiagram
 					direction BT
 					<#list featureEntry.getValue() as dtSketch>
 						<@generateDtSketchClass dtSketch />
