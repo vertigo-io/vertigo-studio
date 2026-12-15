@@ -13,7 +13,7 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
 * [Studio] Generated mermaid page : the diagrams of the packages are drawn again (a package name has dots)
 * Update libs
   - playwright 1.65.2 (tests)
-  - generated mermaid page : bulma 0.9.1 -> 0.9.4, d3 6.2.0 -> 6.7.0, mermaid 10 -> 11.17.2
+  - generated mermaid page : bulma 0.9.1 -> 0.9.4, d3 6.2.0 -> 6.7.0, mermaid 10 -> 11.17.2, vue 2 -> 3.5.47
 
 more to come :)
 

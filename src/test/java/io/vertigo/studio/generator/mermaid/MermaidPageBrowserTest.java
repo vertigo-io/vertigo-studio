@@ -70,7 +70,7 @@ import io.vertigo.studio.source.SourceManager;
 @EnabledIf("isEnabled") // run on demand
 public final class MermaidPageBrowserTest {
 	private static final String ENABLED_VARIABLE = "STUDIO_UI_TEST";
-	private static final String CDN_URL = "https://cdn.jsdelivr.net/npm/vue@2/package.json";
+	private static final String CDN_URL = "https://cdn.jsdelivr.net/npm/vue@3.5.47/package.json";
 
 	private static Playwright playwright;
 	private static Browser browser;
