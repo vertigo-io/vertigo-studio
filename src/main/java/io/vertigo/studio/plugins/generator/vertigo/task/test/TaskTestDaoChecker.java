@@ -17,6 +17,8 @@
  */
 package io.vertigo.studio.plugins.generator.vertigo.task.test;
 
+import java.sql.SQLException;
+
 import io.vertigo.core.lang.VUserException;
 import io.vertigo.core.lang.WrappedException;
 import io.vertigo.datamodel.smarttype.definitions.ConstraintException;
@@ -41,8 +43,9 @@ public class TaskTestDaoChecker {
 			// Erreur utilisateur liées aux données
 			// On considère que le test est OK.
 		} catch (final WrappedException e) {
-			if (isConstraintCase(e)) {
-				// Contrainte sur les données (ex : la requête ne retourne aucune ligne alors que le résultat est obligatoire) : on considère que le test est OK.
+			if (isDataCase(e)) {
+				// Contrainte sur les données (ex : la requête ne retourne aucune ligne alors que le résultat est obligatoire)
+				// ou erreur de données de la base (ex : conversion invalide ou contrainte check d'une valeur factice) : on considère que le test est OK.
 				return;
 			}
 			throw e;
@@ -50,13 +53,22 @@ public class TaskTestDaoChecker {
 		// Autre erreur : elle fait tomber le test en erreur.
 	}
 
-	/** @return if a ConstraintException is the cause : the validation of the data (task params or result, see TaskResult) */
-	private static boolean isConstraintCase(final WrappedException e) {
+	/**
+	 * @return if the cause is an error of the data : a ConstraintException (the validation of the data : task params or result, see TaskResult),
+	 * or a SQLException of the SQL state class 22 or 23 (data exception or integrity constraint violation of the SQL standard : invalid conversion,
+	 * value out of range, check or not null constraint...)
+	 */
+	private static boolean isDataCase(final WrappedException e) {
 		for (Throwable cause = e.getCause(); cause != null; cause = cause.getCause()) {
-			if (cause instanceof ConstraintException) {
+			if (cause instanceof ConstraintException
+					|| (cause instanceof final SQLException sqlException && isDataSqlState(sqlException.getSQLState()))) {
 				return true;
 			}
 		}
 		return false;
+	}
+
+	private static boolean isDataSqlState(final String sqlState) {
+		return sqlState != null && (sqlState.startsWith("22") || sqlState.startsWith("23"));
 	}
 }
