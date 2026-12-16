@@ -52,9 +52,9 @@ public final class GeneratorConfig {
 			final String encoding,
 			final Properties properties) {
 		Assertion.check()
-				.isNotBlank(targetGenDir, "Le repertoire des fichiers generes [targetGenDir] doit etre renseigné !")
-				.isNotBlank(projectPackageName, "le package racine du projet doit être renseigne ! ")
-				.isNotBlank(encoding, "l'encoding des fichiers gérénés [encoding] doit etre renseigné !")
+				.isNotBlank(targetGenDir, "Le répertoire des fichiers générés [targetGenDir] doit être renseigné !")
+				.isNotBlank(projectPackageName, "le package racine du projet doit être renseigné ! ")
+				.isNotBlank(encoding, "l'encoding des fichiers générés [encoding] doit être renseigné !")
 				.isNotNull(properties)
 				.isTrue(targetGenDir.endsWith("/"), "Le chemin {0} doit finir par '/'.", targetGenDir);
 		//-----

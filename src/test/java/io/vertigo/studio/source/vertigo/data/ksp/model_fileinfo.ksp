@@ -6,5 +6,5 @@ create DtDefinition DtVxFileInfo {
 	 field 	mimeType 	{domain: DoString	label:"Type mime" 				cardinality:"1"}
 	 field 	length 		{domain: DoLong 	label:"Taille"					cardinality:"1"}
 	 field 	lastModified {domain: DoInstant label:"Date de dernière modification" 	cardinality:"1"}
-	 field 	fileData 	{domain: DoStream   label:"data"  	cardinality:"?"  persistent:" true"} /* persistent si en BDD, false si en FS*/ 
+	 field 	fileData 	{domain: DoStream   label:"Données"  	cardinality:"?"  persistent:" true"} /* persistent si en BDD, false si en FS*/ 
 }

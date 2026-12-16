@@ -48,8 +48,8 @@ public final class CommandDAO extends DAO<Command, java.lang.Long> implements St
 
 	/**
 	 * Indique que le keyConcept associé à cette UID va être modifié.
-	 * Techniquement cela interdit les opérations d'ecriture en concurrence
-	 * et envoie un évenement de modification du keyConcept (à la fin de transaction eventuellement)
+	 * Techniquement cela interdit les opérations d'écriture en concurrence
+	 * et envoie un événement de modification du keyConcept (à la fin de transaction éventuellement)
 	 * @param UID UID du keyConcept modifié
 	 * @return KeyConcept à modifier
 	 */
@@ -59,8 +59,8 @@ public final class CommandDAO extends DAO<Command, java.lang.Long> implements St
 
 	/**
 	 * Indique que le keyConcept associé à cet id va être modifié.
-	 * Techniquement cela interdit les opérations d'ecriture en concurrence
-	 * et envoie un évenement de modification du keyConcept (à la fin de transaction eventuellement)
+	 * Techniquement cela interdit les opérations d'écriture en concurrence
+	 * et envoie un événement de modification du keyConcept (à la fin de transaction éventuellement)
 	 * @param id Clé du keyConcept modifié
 	 * @return KeyConcept à modifier
 	 */

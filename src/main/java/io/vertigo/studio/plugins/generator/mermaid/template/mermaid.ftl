@@ -1,6 +1,6 @@
 <html>
 	<head>
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.1/css/bulma.min.css" integrity="sha512-ZRv40llEogRmoWgZwnsqke3HNzJ0kiI0+pcMgiz2bxO6Ew1DVBtWjVn0qjrXdT3+u+pSN36gLgmJiiQ3cQtyzA==" crossorigin="anonymous" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css" integrity="sha512-HqxHUkJM0SYcbvxUw5P60SzdOTy/QVwA1JJrvaXJv4q7lmbDZCmZaqz01UPOaQveoxfYRv1tHozWGPMcuTBuvQ==" crossorigin="anonymous" />
 		<style>
 			[v-cloak] {
 			  display: none;
@@ -221,11 +221,11 @@
 	</head>
 	<body>
 		<script type="module">
-		  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+		  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs';
 		  mermaid.initialize({startOnLoad:false, flowchart:{useMaxWidth:false}});
 		  window.mermaid = mermaid;
 		</script>
-		<script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+		<script src="https://cdn.jsdelivr.net/npm/vue@3.5.47/dist/vue.global.prod.js"></script>
 		<div id="app">
 			<div class="main-content row">
 				<section class="columns fullheigth">
@@ -260,14 +260,14 @@
 		<script>
 			var graphData = {};
 			<#list dtSketchsByFeature.entrySet() as featureEntry>
-			graphData.${featureEntry.getKey()} = `classDiagram
+			graphData['${featureEntry.getKey()}'] = `classDiagram
 					<#list featureEntry.getValue() as dtSketch>
 						<@generateDtSketchClass dtSketch />
 					</#list>
 				`
 			</#list> 
 			<#list dtSketchsByPackage.entrySet() as featureEntry>
-			graphData.${featureEntry.getKey()} = `classDiagram
+			graphData['${featureEntry.getKey()}'] = `classDiagram
 					direction BT
 					<#list featureEntry.getValue() as dtSketch>
 						<@generateDtSketchClass dtSketch />
@@ -275,13 +275,14 @@
 			 	`
 			</#list>
 		</script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/6.2.0/d3.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/6.7.0/d3.min.js"></script>
 		<script>
 			function zoomAndPan() {
 				var div = d3.selectAll("div.graph");
 				var svg = div.select("svg");
 				svg.attr('width', "100%");
 				svg.attr('height',  "100%");
+				svg.style('max-width', null); // the diagram fills the panel (mermaid 11 limits the width of a class diagram to its size)
 				
 				var viewBoxVal = svg.node().viewBox.baseVal;
 				var initW = viewBoxVal.width;
@@ -310,10 +311,11 @@
 			}
 		</script> 
 		<script>
-			var app = new Vue({
-			  el: '#app',
-			  data: {
-			    activePanel: ''
+			var app = Vue.createApp({
+			  data() {
+			    return {
+			      activePanel: ''
+			    };
 			  },
 			  methods : {
 			  	changeActivePanel : function(panelName) {
@@ -326,7 +328,7 @@
 					});
 			  	}
 			  }
-			})
+			}).mount('#app');
 		</script>
 		
 		

@@ -49,7 +49,7 @@ public final class Car implements Entity {
 			primaryDtDefinitionName = "DtMotorType",
 			primaryIsNavigable = true,
 			primaryRole = "MotorType",
-			primaryLabel = "Motor type",
+			primaryLabel = "Type de moteur",
 			primaryMultiplicity = "0..1",
 			foreignDtDefinitionName = "DtCar",
 			foreignIsNavigable = false,
@@ -246,17 +246,17 @@ public final class Car implements Entity {
 	
 	/**
 	 * Champ : FOREIGN_KEY.
-	 * Récupère la valeur de la propriété 'Motor type'.
+	 * Récupère la valeur de la propriété 'Type de moteur'.
 	 * @return String mtyCd
 	 */
-	@io.vertigo.datamodel.data.stereotype.ForeignKey(smartType = "STyString", label = "Motor type", fkDefinition = "DtMotorType" )
+	@io.vertigo.datamodel.data.stereotype.ForeignKey(smartType = "STyString", label = "Type de moteur", fkDefinition = "DtMotorType" )
 	public String getMtyCd() {
 		return (String) mtyCdAccessor.getId();
 	}
 
 	/**
 	 * Champ : FOREIGN_KEY.
-	 * Définit la valeur de la propriété 'Motor type'.
+	 * Définit la valeur de la propriété 'Type de moteur'.
 	 * @param mtyCd String
 	 */
 	public void setMtyCd(final String mtyCd) {
@@ -291,8 +291,8 @@ public final class Car implements Entity {
 	}
 
  	/**
-	 * Association : Motor type.
-	 * @return l'accesseur vers la propriété 'Motor type'
+	 * Association : Type de moteur.
+	 * @return l'accesseur vers la propriété 'Type de moteur'
 	 */
 	public EnumStoreVAccessor<io.vertigo.studio.domain.car.MotorType, io.vertigo.studio.domain.car.MotorTypeEnum> motorType() {
 		return mtyCdAccessor;

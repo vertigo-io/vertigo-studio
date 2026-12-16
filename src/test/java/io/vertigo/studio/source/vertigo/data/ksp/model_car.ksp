@@ -30,7 +30,7 @@ create Association AMtyCar {
 	multiplicityB:"0..1"
 	
 	labelA : "Car"
-	labelB : "Motor type"
+	labelB : "Type de moteur"
 	roleA : "Car"
 	roleB : "MotorType"
 },

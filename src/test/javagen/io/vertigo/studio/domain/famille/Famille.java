@@ -90,17 +90,17 @@ public final class Famille implements Entity {
 	
 	/**
 	 * Champ : DATA.
-	 * Récupère la valeur de la propriété 'Libelle'.
+	 * Récupère la valeur de la propriété 'Libellé'.
 	 * @return String libelle
 	 */
-	@Field(smartType = "STyString", label = "Libelle")
+	@Field(smartType = "STyString", label = "Libellé")
 	public String getLibelle() {
 		return libelle;
 	}
 
 	/**
 	 * Champ : DATA.
-	 * Définit la valeur de la propriété 'Libelle'.
+	 * Définit la valeur de la propriété 'Libellé'.
 	 * @param libelle String
 	 */
 	public void setLibelle(final String libelle) {
@@ -109,10 +109,10 @@ public final class Famille implements Entity {
 	
 	/**
 	 * Champ : COMPUTED.
-	 * Récupère la valeur de la propriété calculée 'Libelle'.
+	 * Récupère la valeur de la propriété calculée 'Libellé'.
 	 * @return String description
 	 */
-	@Field(smartType = "STyLibelleLong", type = "COMPUTED", persistent = false, label = "Libelle")
+	@Field(smartType = "STyLibelleLong", type = "COMPUTED", persistent = false, label = "Libellé")
 	public String getDescription() {
 		final StringBuilder builder = new StringBuilder();
         builder.append(getLibelle());

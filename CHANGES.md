@@ -7,6 +7,18 @@ Running 5.0.0
 more to come :)
 
 
+Running 4.6.0-SNAPSHOT - 2027-XX-XX
+----------------------
+* [Studio] Fix typos in the messages and in the comments of the generated DAO and DtDefinitions (French accents)
+* [Studio] Generated mermaid page : the diagrams of the packages are drawn again (a package name has dots)
+* [Studio] The generated task tests (`TaskTestDaoChecker`) accept a data error of the database (SQL state of class 22 or 23, like an invalid conversion of a dummy value or a check constraint), a technical error since vertigo-database 4.6.0
+* Update libs
+  - playwright 1.65.2 (tests)
+  - generated mermaid page : bulma 0.9.1 -> 0.9.4, d3 6.2.0 -> 6.7.0, mermaid 10 -> 11.17.2, vue 2 -> 3.5.47
+
+more to come :)
+
+
 Release 4.5.0 - 2026/11/24
 ----------------------
 * [Studio] Add optional KSP attribute `sortFieldDesc` on DtDefinition and Fragment (`sortFieldDesc : "true"`) : descending default sort, generated as `@SortField(desc = true)` (requires vertigo-libs 4.5.0) ; a `sortFieldDesc` without `sortField` is rejected at load

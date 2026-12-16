@@ -37,7 +37,7 @@ final class XmlUtil {
 	static String french2Java(final String str) {
 		Assertion.check()
 				.isNotNull(str)
-				.isTrue(str.length() > 0, "La chaine à modifier ne doit pas être vide.");
+				.isTrue(str.length() > 0, "La chaîne à modifier ne doit pas être vide.");
 		//-----
 		final StringBuilder suffix = new StringBuilder();
 		char c;

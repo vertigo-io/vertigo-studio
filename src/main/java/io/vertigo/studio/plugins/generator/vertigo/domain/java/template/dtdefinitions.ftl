@@ -31,7 +31,7 @@ public final class ${classSimpleName} implements Iterable<Class<?>> {
 
 		/** 
 		 * Classe associée.
-		 * @return Class d'implémentation de l'objet 
+		 * @return Classe d'implémentation de l'objet 
 		 */
 		public Class<?> getDtClass() {
 			return clazz;

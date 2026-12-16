@@ -20,6 +20,8 @@ package io.vertigo.studio.plugins.generator.vertigo.task.test;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.sql.SQLException;
+
 import org.junit.jupiter.api.Test;
 
 import io.vertigo.core.lang.VUserException;
@@ -42,6 +44,14 @@ class TaskTestDaoCheckerTest {
 		assertDoesNotThrow(() -> checker.semantics(() -> {
 			throw WrappedException.wrap(new ConstraintException(LocaleMessageText.of("mandatory value")));
 		}));
+		// a data error of the database (SQL state of class 22), as an invalid conversion of a dummy value
+		assertDoesNotThrow(() -> checker.semantics(() -> {
+			throw WrappedException.wrap(new SQLException("invalid input syntax for type json", "22P02"), "[SQL error] 0 : statement");
+		}));
+		// an integrity constraint of the database (SQL state of class 23), as a check or not null constraint on a dummy value
+		assertDoesNotThrow(() -> checker.semantics(() -> {
+			throw WrappedException.wrap(new SQLException("new row violates check constraint", "23514"), "[SQL error] 0 : statement");
+		}));
 	}
 
 	@Test
@@ -50,7 +60,10 @@ class TaskTestDaoCheckerTest {
 			throw new IllegalStateException("syntax error");
 		}));
 		assertThrows(WrappedException.class, () -> checker.semantics(() -> {
-			throw WrappedException.wrap(new java.sql.SQLException("syntax error"));
+			throw WrappedException.wrap(new SQLException("syntax error"));
+		}));
+		assertThrows(WrappedException.class, () -> checker.semantics(() -> {
+			throw WrappedException.wrap(new SQLException("syntax error", "42601"), "[SQL error] 0 : statement");
 		}));
 	}
 }
